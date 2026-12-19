@@ -1,0 +1,56 @@
+[
+  {
+    "label": "before_optimisation",
+    "queries": 480,
+    "catalog_size": 42994,
+    "candidates": 400,
+    "p50_ms": 112.22,
+    "p95_ms": 127.56,
+    "mean_ms": 112.77,
+    "qps_single_thread": 8.9,
+    "stage_mean_ms": {
+      "bm25_5_fields": 0.91,
+      "dense": 1.88,
+      "query_classifier": 105.93,
+      "fuse_topk": 0.44,
+      "features": 2.01,
+      "lambdamart": 3.59
+    }
+  },
+  {
+    "label": "after_classifier_fix",
+    "queries": 480,
+    "catalog_size": 42994,
+    "candidates": 400,
+    "p50_ms": 7.64,
+    "p95_ms": 9.68,
+    "mean_ms": 7.81,
+    "qps_single_thread": 128.0,
+    "stage_mean_ms": {
+      "bm25_5_fields": 0.52,
+      "dense": 0.84,
+      "query_classifier": 1.01,
+      "fuse_topk": 0.19,
+      "features": 1.4,
+      "lambdamart": 3.32
+    }
+  },
+  {
+    "label": "final_v5_200_candidates",
+    "queries": 480,
+    "catalog_size": 42994,
+    "candidates": 200,
+    "p50_ms": 6.35,
+    "p95_ms": 8.24,
+    "mean_ms": 6.63,
+    "qps_single_thread": 150.7,
+    "stage_mean_ms": {
+      "bm25_5_fields": 0.6,
+      "dense": 1.3,
+      "query_classifier": 1.16,
+      "fuse_topk": 0.21,
+      "features": 0.99,
+      "lambdamart": 1.95
+    }
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "iterations": [
+    {
+      "ndcg@10": 0.6364633056045165,
+      "recall@100": 0.550560019697115,
+      "mrr": 0.4930754575703305,
+      "queries": 480,
+      "version": "v0",
+      "method": "BM25, product title only"
+    },
+    {
+      "ndcg@10": 0.6567797463862795,
+      "recall@100": 0.6110335954427357,
+      "mrr": 0.5021274967977872,
+      "queries": 480,
+      "version": "v1",
+      "method": "BM25F, 5 fields, weights tuned per fold"
+    },
+    {
+      "ndcg@10": 0.7068374024549846,
+      "recall@100": 0.6368605051575434,
+      "mrr": 0.5328067926964325,
+      "queries": 480,
+      "version": "v2",
+      "method": "BM25F + stemming and normalisation"
+    },
+    {
+      "ndcg@10": 0.5654196425684027,
+      "recall@100": 0.5104101057069153,
+      "mrr": 0.4024839734277876,
+      "queries": 480,
+      "version": "v3a",
+      "method": "Dense only (catalog word2vec, SIF)"
+    },
+    {
+      "ndcg@10": 0.7157086686542513,
+      "recall@100": 0.6549676646615953,
+      "mrr": 0.5444593282734221,
+      "queries": 480,
+      "version": "v3",
+      "method": "Hybrid BM25F + dense"
+    },
+    {
+      "ndcg@10": 0.7562429251071393,
+      "recall@100": 0.6763798890444973,
+      "mrr": 0.5889416940802864,
+      "queries": 480,
+      "version": "v4",
+      "method": "Hybrid + LambdaMART re-ranker (22 features)"
+    },
+    {
+      "ndcg@10": 0.7313465884252714,
+      "recall@100": 0.65116362728525,
+      "mrr": 0.5492579507195212,
+      "queries": 480,
+      "version": "v5a",
+      "method": "Hybrid + query-category prior (retrieval only)",
+      "query_class_top3_acc": 0.8291666666666667
+    },
+    {
+      "ndcg@10": 0.7589722276646639,
+      "recall@100": 0.6701715389226947,
+      "mrr": 0.5914185790571804,
+      "queries": 480,
+      "version": "v5",
+      "method": "v5a retrieval + LambdaMART with query-category features (24 features)"
+    },
+    {
+      "ndcg@10": 0.7547314132420089,
+      "recall@100": 0.680084728479602,
+      "mrr": 0.5876290464082955,
+      "queries": 480,
+      "version": "v6",
+      "method": "v5 with 400 candidates instead of 200",
+      "candidates": 400
+    }
+  ],
+  "significance": [
+    {
+      "from": "v0",
+      "to": "v1",
+      "delta_ndcg@10": 0.0203,
+      "p_value": 0.0059,
+      "queries_improved": 192,
+      "queries_worse": 155
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "delta_ndcg@10": 0.0501,
+      "p_value": 0.0,
+      "queries_improved": 222,
+      "queries_worse": 92
+    },
+    {
+      "from": "v2",
+      "to": "v3",
+      "delta_ndcg@10": 0.0089,
+      "p_value": 0.0289,
+      "queries_improved": 132,
+      "queries_worse": 116
+    },
+    {
+      "from": "v3",
+      "to": "v4",
+      "delta_ndcg@10": 0.0405,
+      "p_value": 0.0,
+      "queries_improved": 198,
+      "queries_worse": 101
+    },
+    {
+      "from": "v4",
+      "to": "v5",
+      "delta_ndcg@10": 0.0027,
+      "p_value": 0.4936,
+      "queries_improved": 126,
+      "queries_worse": 131
+    },
+    {
+      "from": "v5",
+      "to": "v6",
+      "delta_ndcg@10": -0.0042,
+      "p_value": 0.1253,
+      "queries_improved": 110,
+      "queries_worse": 129
+    },
+    {
+      "from": "v0",
+      "to": "v5",
+      "delta_ndcg@10": 0.1225,
+      "p_value": 0.0,
+      "queries_improved": 259,
+      "queries_worse": 77
+    }
+  ],
+  "feature_importance": [
+    [
+      "hybrid_rank",
+      0.4583
+    ],
+    [
+      "cov_any",
+      0.099
+    ],
+    [
+      "query_class_rank",
+      0.057
+    ],
+    [
+      "cov_name",
+      0.0419
+    ],
+    [
+      "bm25_name",
+      0.0415
+    ],
+    [
+      "query_class_prob",
+      0.0371
+    ],
+    [
+      "bm25_description",
+      0.0318
+    ],
+    [
+      "dense_cos",
+      0.0301
+    ],
+    [
+      "class_cos",
+      0.0263
+    ],
+    [
+      "name_len",
+      0.026
+    ],
+    [
+      "hybrid_score",
+      0.0229
+    ],
+    [
+      "bm25_features",
+      0.0223
+    ],
+    [
+      "bm25_category",
+      0.0206
+    ],
+    [
+      "bm25_class",
+      0.0168
+    ],
+    [
+      "topk_class_share",
+      0.0164
+    ],
+    [
+      "log_rating_count",
+      0.0149
+    ],
+    [
+      "log_review_count",
+      0.0118
+    ],
+    [
+      "category_depth",
+      0.0057
+    ],
+    [
+      "cov_class",
+      0.0051
+    ],
+    [
+      "query_len",
+      0.0044
+    ],
+    [
+      "all_terms_in_name",
+      0.0043
+    ],
+    [
+      "avg_rating",
+      0.0034
+    ],
+    [
+      "bigram_in_name",
+      0.0017
+    ],
+    [
+      "is_topk_class_mode",
+      0.0008
+    ]
+  ]
+}
